@@ -1,238 +1,215 @@
 msgid ""
-msgstr ""
-"Project-Id-Version: luci-app-exit-route\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+msgstr "Content-Type: text/plain; charset=UTF-8"
 
-msgid "AUTO (custom)"
-msgstr ""
-
-msgid "AUTO (shared)"
-msgstr ""
-
-
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:676
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:793
 msgid "AUTO order"
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:557
 msgid "Add to AUTO"
 msgstr ""
 
-msgid "Applied"
-msgstr ""
-
-msgid "Applying"
-msgstr ""
-
-msgid "Autostart"
-msgstr ""
-
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:940
 msgid "Autostart is disabled."
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:940
 msgid "Autostart is enabled."
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:212
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:1022
 msgid "Available"
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:128
 msgid "BLOCKED"
 msgstr ""
 
-msgid "Cancel"
-msgstr ""
-
-msgid "Change order"
-msgstr ""
-
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:725
 msgid "Choose a known device or enter an IPv4 address manually."
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:42
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:884
 msgid "Command failed"
 msgstr ""
 
-msgid "Configure IPv4 exit policies. Changes are staged automatically; routes change only after Save & Apply."
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:633
+msgid ""
+"Configure IPv4 exit policies. Changes are staged automatically; routes "
+"change only after Save & Apply."
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:943
 msgid "Configured mode"
 msgstr ""
 
-msgid "Current route (UCI)"
-msgstr ""
-
-msgid "Custom AUTO order"
-msgstr ""
-
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:737
 msgid "Device"
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:698
 msgid "Device routing"
 msgstr ""
 
-msgid "Disable"
-msgstr ""
-
-msgid "Disabled"
-msgstr ""
-
-msgid "Done"
-msgstr ""
-
-msgid "Drag the handle to reorder, or use the arrow buttons."
-msgstr ""
-
-msgid "Drag to reorder"
-msgstr ""
-
-msgid "Enable"
-msgstr ""
-
-msgid "Enabled"
-msgstr ""
-
-msgid "Enter a valid unicast IPv4 address."
-msgstr ""
-
-msgid "Error"
-msgstr ""
-
-msgid "Exclude from AUTO"
-msgstr ""
-
-msgid "Exit"
-msgstr ""
-
-msgid "Exit Route"
-msgstr ""
-
-msgid "Exit Route - Configuration"
-msgstr ""
-
-msgid "Exit Route - Status"
-msgstr ""
-
-msgid "Exit server"
-msgstr ""
-
-msgid "Exit status"
-msgstr ""
-
-msgid "Failed"
-msgstr ""
-
-
-msgid "Global"
-msgstr ""
-
-msgid "Global route"
-msgstr ""
-
-msgid "IPv4 address"
-msgstr ""
-
-msgid "Initially copied from global AUTO. This order belongs to this device."
-msgstr ""
-
-msgid "Interface"
-msgstr ""
-
-msgid "Last application"
-msgstr ""
-
-msgid "Last known route"
-msgstr ""
-
-msgid "Move down"
-msgstr ""
-
-msgid "Move up"
-msgstr ""
-
-
-
-msgid "Per-device policies override the global policy. Add an IPv4 address to create an override."
-msgstr ""
-
-msgid "Reachability is determined by Babel routes, not by an internet probe."
-msgstr ""
-
-msgid "Remove"
-msgstr ""
-
-msgid "Restart"
-msgstr ""
-
-
-msgid "Routing mode"
-msgstr ""
-
-msgid "Routing policy"
-msgstr ""
-
-msgid "Running"
-msgstr ""
-
-msgid "Running."
-msgstr ""
-
-msgid "Saving changes to pending UCI..."
-msgstr ""
-
-msgid "Select a policy for clients without a device override."
-msgstr ""
-
-msgid "Service control"
-msgstr ""
-
-msgid "Service status"
-msgstr ""
-
-msgid "Shared AUTO order"
-msgstr ""
-
-msgid "Start"
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-msgid "Stop"
-msgstr ""
-
-msgid "Stopped"
-msgstr ""
-
-msgid "Stopped."
-msgstr ""
-
-msgid "The first reachable exit is chosen automatically."
-msgstr ""
-
-msgid "This AUTO order applies only to this device."
-msgstr ""
-
-msgid "This AUTO order is shared by the global route and all AUTO devices."
-msgstr ""
-
-msgid "This AUTO order is shared by the global route and devices without a custom order."
-msgstr ""
-
-msgid "This IPv4 address already has a policy."
-msgstr ""
-
-msgid "Unavailable"
-msgstr ""
-
-msgid "Unknown"
-msgstr ""
-
-msgid "Use global route"
-msgstr ""
-
-msgid "Use shared AUTO order"
-msgstr ""
-
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:127
 msgid "Direct: WAN; other: BLOCKED"
 msgstr ""
 
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:757
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:928
+msgid "Disable"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:400
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:401
+msgid "Drag to reorder"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:922
+msgid "Enable"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:730
+msgid "Enter a valid unicast IPv4 address."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:483
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:484
+msgid "Exclude from AUTO"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:953
+#: applications/luci-app-exit-route/root/usr/share/luci/menu.d/luci-app-exit-route.json:3
+msgid "Exit Route"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:631
+msgid "Exit Route - Configuration"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:815
+msgid "Exit Route - Status"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:662
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:782
+msgid "Exit server"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:686
+msgid "Exit status"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:773
+msgid "Global"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:643
+msgid "Global route"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:721
+msgid "IPv4 address"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:589
+msgid "Initially copied from global AUTO. This order belongs to this device."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:1028
+msgid "Interface"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:946
+msgid "Last known route"
+msgstr ""
+
+#: applications/luci-app-exit-route/root/usr/share/rpcd/acl.d/luci-app-exit-route.json:3
+msgid "Manage mesh exit policies via UCI and read Babel reachability"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:465
+msgid "Move down"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:447
+msgid "Move up"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:700
+msgid ""
+"Per-device policies override the global policy. Add an IPv4 address to "
+"create an override."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:687
+msgid "Reachability is determined by Babel routes, not by an internet probe."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:910
+msgid "Restart"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:744
+msgid "Routing policy"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:938
+msgid "Running."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:621
+msgid "Saving changes to pending UCI..."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:644
+msgid "Select a policy for clients without a device override."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:954
+msgid "Service control"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:904
+msgid "Start"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:916
+msgid "Stop"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:938
+msgid "Stopped."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:590
+msgid "The first reachable exit is chosen automatically."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:734
+msgid "This IPv4 address already has a policy."
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:214
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:1022
+msgid "Unavailable"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:199
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:215
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:934
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:935
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:1022
+msgid "Unknown"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:112
+msgid "Use global route"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:129
 msgid "WAN (direct BLOCKED)"
 msgstr ""
