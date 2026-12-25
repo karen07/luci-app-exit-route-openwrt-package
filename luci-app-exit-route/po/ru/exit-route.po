@@ -124,8 +124,8 @@ msgstr ""
 msgid "IPv4 address"
 msgstr ""
 
-#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:589
-msgid "Initially copied from global AUTO. This order belongs to this device."
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:605
+msgid "Initially copied from global AUTO. This order belongs to this client."
 msgstr ""
 
 #: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:1028
@@ -221,4 +221,14 @@ msgstr ""
 
 #: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:129
 msgid "WAN (direct BLOCKED)"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:837
+msgid "Access routing"
+msgstr ""
+
+#: applications/luci-app-exit-route/htdocs/luci-static/resources/view/network/exit-route.js:839
+msgid ""
+"Per-user Access policies override the global policy. Every Access user has "
+"a fixed IPv4 address."
 msgstr ""

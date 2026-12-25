@@ -136,6 +136,7 @@ function validateExitRouteConfig() {
         state: ['table', 'interval', 'mode', 'exit', 'auto_exit'],
         exit: ['prefix', 'policy', 'interface'],
         device: ['ip', 'mode', 'exit', 'auto_exit', 'disabled'],
+        access_device: ['group', 'user', 'ip', 'src', 'mode', 'exit', 'auto_exit'],
     };
     var validModes = [
         'DIRECT',
@@ -151,7 +152,7 @@ function validateExitRouteConfig() {
         return s['.name'];
     });
     var stateCount = 0;
-    var deviceIPs = {};
+    var policyIPs = {};
     sections.forEach(function (section) {
         var kind = section['.type'];
         var name = section['.name'];
@@ -161,16 +162,22 @@ function validateExitRouteConfig() {
             stateCount++;
             if (name !== 'main') throw new Error('Unsupported exit_route state: ' + name);
         }
-        if (kind === 'device' && section['.anonymous'] === false)
-            throw new Error('exit_route device sections must be anonymous: ' + name);
+        if (
+            (kind === 'device' || kind === 'access_device') &&
+            section['.anonymous'] === false
+        )
+            throw new Error('exit_route client sections must be anonymous: ' + name);
         Object.keys(section).forEach(function (key) {
             if (key.charAt(0) === '.') return;
             if (allowed[kind].indexOf(key) < 0)
                 throw new Error('Unsupported exit_route option: ' + name + '.' + key);
         });
-        if (kind !== 'state' && kind !== 'device') return;
+        if (kind !== 'state' && kind !== 'device' && kind !== 'access_device') return;
         var mode = section.mode;
-        if (validModes.indexOf(mode) < 0 && !(kind === 'device' && mode === 'DEFAULT'))
+        if (
+            validModes.indexOf(mode) < 0 &&
+            !((kind === 'device' || kind === 'access_device') && mode === 'DEFAULT')
+        )
             throw new Error('Invalid exit_route mode: ' + (mode || '(missing)'));
         if (fixed.indexOf(mode) >= 0 && exits.indexOf(section.exit) < 0)
             throw new Error('Invalid EXIT selection for ' + name);
@@ -185,11 +192,20 @@ function validateExitRouteConfig() {
             throw new Error('Invalid auto_exit for ' + name);
         if (kind === 'state' && !list.length) throw new Error('Missing exit_route.main.auto_exit');
         if (kind === 'device') {
-            if (!validIPv4(section.ip) || deviceIPs[section.ip])
+            if (!validIPv4(section.ip) || policyIPs[section.ip])
                 throw new Error('Invalid or duplicate device IPv4: ' + section.ip);
-            deviceIPs[section.ip] = true;
+            policyIPs[section.ip] = true;
             if (section.disabled != null && section.disabled !== '0' && section.disabled !== '1')
                 throw new Error('Invalid disabled flag for ' + name);
+        }
+        if (kind === 'access_device') {
+            if (!section.group || !section.user)
+                throw new Error('Missing Access identity for ' + name);
+            if (section.src !== 'TrustedAccess' && section.src !== 'TransitAccess')
+                throw new Error('Invalid Access source zone for ' + name);
+            if (!validIPv4(section.ip) || policyIPs[section.ip])
+                throw new Error('Invalid or duplicate Access IPv4: ' + section.ip);
+            policyIPs[section.ip] = true;
         }
     });
     if (stateCount !== 1) throw new Error('exit_route requires one state main section');
@@ -586,7 +602,7 @@ return view.extend({
         content.push(
             E('p', { class: 'cbi-section-descr' }, [
                 isDevice
-                    ? _('Initially copied from global AUTO. This order belongs to this device.')
+                    ? _('Initially copied from global AUTO. This order belongs to this client.')
                     : _('The first reachable exit is chosen automatically.'),
             ]),
         );
@@ -635,6 +651,56 @@ return view.extend({
         );
         this.formMap = m;
         var s, o;
+
+        var addPolicyFields = function (section, autoOption) {
+            var option = section.option(form.ListValue, 'mode', null);
+            option.modalonly = true;
+            option.rmempty = false;
+            styleRoutingMode(option);
+            option.value('DEFAULT', _('Global'));
+            option.value('DIRECT', 'DIRECT');
+            option.value('AUTO', 'AUTO');
+            option.value('SPLIT_FAIL_OPEN', 'SPLIT_FAIL_OPEN');
+            option.value('SPLIT_FAIL_CLOSED', 'SPLIT_FAIL_CLOSED');
+            option.value('EXIT_FAIL_OPEN', 'EXIT_FAIL_OPEN');
+            option.value('EXIT_FAIL_CLOSED', 'EXIT_FAIL_CLOSED');
+            option.default = 'DEFAULT';
+
+            option = section.option(form.ListValue, 'exit', _('Exit server'));
+            option.modalonly = true;
+            option.rmempty = false;
+            option.depends('mode', 'SPLIT_FAIL_OPEN');
+            option.depends('mode', 'SPLIT_FAIL_CLOSED');
+            option.depends('mode', 'EXIT_FAIL_OPEN');
+            option.depends('mode', 'EXIT_FAIL_CLOSED');
+            self.exitNames.forEach(function (name) {
+                option.value(name, name);
+            });
+
+            option = section.option(form.Value, autoOption, _('AUTO order'));
+            option.ucioption = 'auto_exit';
+            option.modalonly = true;
+            option.rmempty = false;
+            option.retain = true;
+            option.depends('mode', 'AUTO');
+            option.renderWidget = function (section_id) {
+                return self.renderAutoOrderWidget(section_id, this);
+            };
+            option.formvalue = function (section_id) {
+                var state = this._autoState;
+                if (!state) return asList(this.cfgvalue(section_id));
+                return state.order.slice();
+            };
+        };
+
+        var bindModalChangeCounter = function (section) {
+            var nativeModalSave = section.handleModalSave;
+            section.handleModalSave = function (modalMap, ev) {
+                return Promise.resolve(nativeModalSave.call(this, modalMap, ev)).then(function () {
+                    return ui.changes.init();
+                });
+            };
+        };
 
         s = m.section(
             form.NamedSection,
@@ -705,12 +771,7 @@ return view.extend({
         s.nodescriptions = true;
         // GridSection uses an internal modal Map, not the page Save handler.
         // Refresh LuCI's native pending-change counter after modal actions.
-        var nativeModalSave = s.handleModalSave;
-        s.handleModalSave = function (modalMap, ev) {
-            return Promise.resolve(nativeModalSave.call(this, modalMap, ev)).then(function () {
-                return ui.changes.init();
-            });
-        };
+        bindModalChangeCounter(s);
         var nativeRemove = s.handleRemove;
         s.handleRemove = function (sectionId, ev) {
             return Promise.resolve(nativeRemove.call(this, sectionId, ev)).then(function () {
@@ -728,9 +789,11 @@ return view.extend({
         });
         o.validate = function (section_id, value) {
             if (!validIPv4(value)) return _('Enter a valid unicast IPv4 address.');
-            var duplicates = this.map.data.sections('exit_route', 'device').some(function (d) {
-                return d['.name'] !== section_id && d.ip === value;
-            });
+            var duplicates = ['device', 'access_device'].some(function (kind) {
+                return this.map.data.sections('exit_route', kind).some(function (d) {
+                    return d['.name'] !== section_id && d.ip === value;
+                });
+            }, this);
             return duplicates ? _('This IPv4 address already has a policy.') : true;
         };
 
@@ -766,44 +829,49 @@ return view.extend({
             self.scheduleStage();
         };
 
-        o = s.option(form.ListValue, 'mode', null);
-        o.modalonly = true;
-        o.rmempty = false;
-        styleRoutingMode(o);
-        o.value('DEFAULT', _('Global'));
-        o.value('DIRECT', 'DIRECT');
-        o.value('AUTO', 'AUTO');
-        o.value('SPLIT_FAIL_OPEN', 'SPLIT_FAIL_OPEN');
-        o.value('SPLIT_FAIL_CLOSED', 'SPLIT_FAIL_CLOSED');
-        o.value('EXIT_FAIL_OPEN', 'EXIT_FAIL_OPEN');
-        o.value('EXIT_FAIL_CLOSED', 'EXIT_FAIL_CLOSED');
-        o.default = 'DEFAULT';
+        addPolicyFields(s, '_device_auto_order');
 
-        o = s.option(form.ListValue, 'exit', _('Exit server'));
-        o.modalonly = true;
-        o.rmempty = false;
-        o.depends('mode', 'SPLIT_FAIL_OPEN');
-        o.depends('mode', 'SPLIT_FAIL_CLOSED');
-        o.depends('mode', 'EXIT_FAIL_OPEN');
-        o.depends('mode', 'EXIT_FAIL_CLOSED');
-        this.exitNames.forEach(function (name) {
-            o.value(name, name);
-        });
+        s = m.section(
+            form.GridSection,
+            'access_device',
+            _('Access routing'),
+            _(
+                'Per-user Access policies override the global policy. Every Access user has a fixed IPv4 address.',
+            ),
+        );
+        s.anonymous = true;
+        s.addremove = false;
+        s.nodescriptions = true;
+        bindModalChangeCounter(s);
+        s.modaltitle = function (section_id) {
+            var group = this.map.data.get('exit_route', section_id, 'group') || '-';
+            var user = this.map.data.get('exit_route', section_id, 'user') || '-';
+            return group + ' / ' + user;
+        };
 
-        o = s.option(form.Value, '_device_auto_order', _('AUTO order'));
-        o.ucioption = 'auto_exit';
-        o.modalonly = true;
-        o.rmempty = false;
-        o.retain = true;
-        o.depends('mode', 'AUTO');
-        o.renderWidget = function (section_id) {
-            return self.renderAutoOrderWidget(section_id, this);
+        o = s.option(form.DummyValue, '_access_device', _('Device'));
+        o.cfgvalue = function (section_id) {
+            var group = this.map.data.get('exit_route', section_id, 'group') || '-';
+            var user = this.map.data.get('exit_route', section_id, 'user') || '-';
+            return group + ' / ' + user;
         };
-        o.formvalue = function (section_id) {
-            var state = this._autoState;
-            if (!state) return asList(this.cfgvalue(section_id));
-            return state.order.slice();
+
+        o = s.option(form.DummyValue, '_access_ip', _('IPv4 address'));
+        o.cfgvalue = function (section_id) {
+            return this.map.data.get('exit_route', section_id, 'ip') || '-';
         };
+
+        o = s.option(form.DummyValue, '_policy', _('Routing policy'));
+        o.modalonly = false;
+        o.cfgvalue = function (section_id) {
+            var mode = this.map.data.get('exit_route', section_id, 'mode');
+            return describePolicy(
+                mode,
+                this.map.data.get('exit_route', section_id, 'exit'),
+            );
+        };
+
+        addPolicyFields(s, '_access_auto_order');
 
         this.updateService(data[3]);
         this.updateExitStatus(data[1]);

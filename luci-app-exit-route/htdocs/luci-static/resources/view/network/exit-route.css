@@ -294,25 +294,32 @@
 
     /* LuCI GridSection needs a single-column layout on narrow screens. */
     #cbi-exit_route-device .cbi-section-table,
-    #cbi-exit_route-device .cbi-section-tbody {
+    #cbi-exit_route-access_device .cbi-section-table,
+    #cbi-exit_route-device .cbi-section-tbody,
+    #cbi-exit_route-access_device .cbi-section-tbody {
         display: block !important;
         width: 100% !important;
         min-width: 0 !important;
         box-sizing: border-box;
     }
 
-    #cbi-exit_route-device .cbi-section-table {
+    #cbi-exit_route-device .cbi-section-table,
+    #cbi-exit_route-access_device .cbi-section-table {
         border: 0 !important;
         background: transparent !important;
     }
 
     #cbi-exit_route-device .cbi-section-thead,
     #cbi-exit_route-device .cbi-section-table-titles,
-    #cbi-exit_route-device .cbi-section-table-descr {
+    #cbi-exit_route-device .cbi-section-table-descr,
+    #cbi-exit_route-access_device .cbi-section-thead,
+    #cbi-exit_route-access_device .cbi-section-table-titles,
+    #cbi-exit_route-access_device .cbi-section-table-descr {
         display: none !important;
     }
 
-    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder) {
+    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder),
+    #cbi-exit_route-access_device .cbi-section-table-row:not(.placeholder) {
         display: flex !important;
         flex-direction: column;
         width: 100% !important;
@@ -324,7 +331,8 @@
         border-radius: 6px;
     }
 
-    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder) > .td {
+    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder) > .td,
+    #cbi-exit_route-access_device .cbi-section-table-row:not(.placeholder) > .td {
         display: block !important;
         flex: none !important;
         width: 100% !important;
@@ -337,15 +345,18 @@
         white-space: normal !important;
     }
 
-    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder) > .td + .td {
+    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder) > .td + .td,
+    #cbi-exit_route-access_device .cbi-section-table-row:not(.placeholder) > .td + .td {
         border-top: 1px solid #e4e4e4;
     }
 
-    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder) > .cbi-section-actions {
+    #cbi-exit_route-device .cbi-section-table-row:not(.placeholder) > .cbi-section-actions,
+    #cbi-exit_route-access_device .cbi-section-table-row:not(.placeholder) > .cbi-section-actions {
         text-align: center !important;
     }
 
-    #cbi-exit_route-device .cbi-section-table-row .cbi-section-actions > div {
+    #cbi-exit_route-device .cbi-section-table-row .cbi-section-actions > div,
+    #cbi-exit_route-access_device .cbi-section-table-row .cbi-section-actions > div {
         display: flex !important;
         align-items: center;
         justify-content: center !important;
@@ -356,17 +367,20 @@
         min-width: 0 !important;
     }
 
-    #cbi-exit_route-device .cbi-section-actions .cbi-button {
+    #cbi-exit_route-device .cbi-section-actions .cbi-button,
+    #cbi-exit_route-access_device .cbi-section-actions .cbi-button {
         flex: 0 0 auto !important;
         margin: 0 !important;
     }
 
-    #cbi-exit_route-device .cbi-section-table-row.placeholder {
+    #cbi-exit_route-device .cbi-section-table-row.placeholder,
+    #cbi-exit_route-access_device .cbi-section-table-row.placeholder {
         display: block !important;
         width: 100% !important;
     }
 
-    #cbi-exit_route-device .cbi-section-table-row.placeholder > .td {
+    #cbi-exit_route-device .cbi-section-table-row.placeholder > .td,
+    #cbi-exit_route-access_device .cbi-section-table-row.placeholder > .td {
         display: block !important;
         width: 100% !important;
         box-sizing: border-box;
